@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cave Escape</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: white;
+      padding: 30px;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    #body {
+      white-space: pre-line;
+      margin: 20px 0;
+      padding: 20px;
+      background: #222;
+      border-radius: 10px;
+      min-height: 150px;
+    }
+
+    #choices {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    button {
+      padding: 12px;
+      font-size: 16px;
+      background: #444;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #666;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Cave Escape</h1>
+
+  <div id="body">Loading...</div>
+  <div id="choices"></div>
+
+  <script>
+    let storyData;
+
+    fetch("myStory.json")
+      .then(response => response.json())
+      .then(data => {
+        storyData = data;
+
+        const script1 = document.createElement("script");
+        script1.src = "rule.js";
+        script1.onload = function () {
+          const script2 = document.createElement("script");
+          script2.src = "script.js";
+          document.body.appendChild(script2);
+        };
+
+        document.body.appendChild(script1);
+      })
+      .catch(error => {
+        document.getElementById("body").innerText =
+          "Failed to load myStory.json";
+        console.error(error);
+      });
+  </script>
+</body>
+</html>

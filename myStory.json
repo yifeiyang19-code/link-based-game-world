@@ -1,0 +1,261 @@
+{
+  "Title": "Cave Escape",
+  "Credits": "Created by Yifei Yang",
+  "InitialLocation": "Cave Entrance",
+  "Locations": {
+    "Cave Entrance": {
+      "Body": "You stand at the entrance of a dark cave. Cold air drifts out from the darkness within.",
+      "Choices": [
+        {
+          "Text": "Enter the cave",
+          "Target": "Higher Cave"
+        }
+      ]
+    },
+
+    "Higher Cave": {
+      "Body": "You arrive at the upper section of the cave. The walls are damp, and multiple paths stretch ahead.",
+      "Choices": [
+        {
+          "Text": "Go to the left armory",
+          "Target": "Left Armory"
+        },
+        {
+          "Text": "Go deeper into the cave",
+          "Target": "Lower Cave"
+        }
+      ]
+    },
+
+    "Left Armory": {
+      "Body": "Dusty weapon racks and broken crates fill this old armory. A shield can still be salvaged here, and perhaps something else is buried under the debris.",
+      "SceneType": "LeftArmoryScene",
+      "Items": [
+        "shield"
+      ],
+      "Mechanism": {
+        "Type": "RepeatableSearch",
+        "SearchItem": "torch",
+        "Repeatable": true,
+        "AllowLeave": true
+      },
+      "Choices": [
+        {
+          "Text": "Search through the armory",
+          "Target": "Left Armory"
+        },
+        {
+          "Text": "Leave the armory",
+          "Target": "Higher Cave"
+        }
+      ]
+    },
+
+    "Lower Cave": {
+      "Body": "The cave grows colder and more dangerous. Strange sounds echo from several branching paths.",
+      "Choices": [
+        {
+          "Text": "Enter the guard room",
+          "Target": "Guard Room"
+        },
+        {
+          "Text": "Search the abandoned armory",
+          "Target": "Abandoned Armory"
+        },
+        {
+          "Text": "Enter the mystic chamber",
+          "Target": "Mystic Chamber",
+          "RequiresFlagOff": "mystic_used",
+          "LockedText": "The mystic chamber has already fallen silent and cannot be entered again."
+        },
+        {
+          "Text": "Walk into the echoing corridor",
+          "Target": "Echoing Corridor"
+        },
+        {
+          "Text": "Approach the escape door",
+          "Target": "Escape Door"
+        },
+        {
+          "Text": "Go deeper into the darkness",
+          "Target": "Lowest Cave",
+          "RequiresItem": "torch",
+          "LockedText": "It is too dark to continue without a torch."
+        }
+      ]
+    },
+
+    "Guard Room": {
+      "Body": "A hostile guard stands watch in this chamber and blocks your path to the escape door.",
+      "SceneType": "GuardRoomScene",
+      "Choices": []
+    },
+
+    "Abandoned Armory": {
+      "Body": "This ruined armory is nearly empty, but one sword still lies among the debris.",
+      "Items": [
+        "sword"
+      ],
+      "Choices": [
+        {
+          "Text": "Return to the lower cave",
+          "Target": "Lower Cave"
+        }
+      ]
+    },
+
+    "Mystic Chamber": {
+      "Body": "A dim glow fills this chamber. The air hums with strange energy, and something unexpected may be found here.",
+      "SceneType": "MysticChamberScene",
+      "Mechanism": {
+        "Type": "RandomItem"
+      },
+      "Choices": [
+        {
+          "Text": "Touch the strange glow",
+          "Target": "Mystic Chamber"
+        },
+        {
+          "Text": "Return to the lower cave",
+          "Target": "Lower Cave"
+        }
+      ]
+    },
+
+    "Echoing Corridor": {
+      "Body": "Every step you take produces warped echoes. The passage seems to twist direction without warning.",
+      "SceneType": "EchoingCorridorScene",
+      "Mechanism": {
+        "Type": "Carousel",
+        "Targets": [
+          "Lower Cave",
+          "Lowest Cave"
+        ],
+        "DeathTargetWithoutItem": "Darkness Death",
+        "RequiredItemForDangerousTarget": "torch"
+      },
+      "Choices": [
+        {
+          "Text": "Move forward",
+          "Target": "Echoing Corridor"
+        }
+      ]
+    },
+
+    "Lowest Cave": {
+      "Body": "You have reached the deepest level of the cave. Only the light of a torch makes survival possible here.",
+      "RequiresItem": "torch",
+      "Choices": [
+        {
+          "Text": "Enter the echoing chamber",
+          "Target": "Echoing Chamber"
+        },
+        {
+          "Text": "Approach the secret guard",
+          "Target": "Guard Secret"
+        },
+        {
+          "Text": "Inspect the coin door",
+          "Target": "Coin Door"
+        }
+      ]
+    },
+
+    "Guard Secret": {
+      "Body": "A hidden guard protects this forgotten part of the cave. He looks stronger than the others.",
+      "SceneType": "GuardSecretScene",
+      "Choices": []
+    },
+
+    "Echoing Chamber": {
+      "Body": "Three powerful echoes rise through the darkness. Each one twists the cave's paths in a different way.",
+      "SceneType": "EchoingChamberScene",
+      "Choices": [
+       {
+         "Text": "Follow the first echo",
+         "Target": "Higher Cave"
+       },
+       {
+         "Text": "Follow the second echo",
+         "Target": "Lower Cave"
+       },
+       {
+         "Text": "Follow the third echo",
+         "Target": "Lowest Cave"
+       }
+     ]
+   },
+
+    "Coin Door": {
+      "Body": "A stone door stands before you, marked with a circular lock.",
+      "Choices": [
+        {
+          "Text": "Use the coin key to open the coin door",
+          "Target": "Treasure Victory",
+          "RequiresItem": "coin_key",
+          "LockedText": "The coin door does not open. It requires a special key."
+        },
+        {
+          "Text": "Step away from the coin door",
+          "Target": "Lowest Cave"
+        }
+      ]
+    },
+
+    "Escape Door": {
+      "Body": "A heavy door leads out of the cave, but the guard must be defeated before you can flee through it.",
+      "Choices": [
+        {
+          "Text": "Rush through the escape door",
+          "Target": "Escape Victory",
+          "RequiresFlagOn": "guard_defeated",
+          "LockedText": "The guard still blocks any attempt to escape."
+        },
+        {
+          "Text": "Step away from the escape door",
+          "Target": "Lower Cave"
+        }
+      ]
+    },
+
+    "Darkness Death": {
+      "Body": "Without a torch, the deepest darkness swallows you whole. You are lost in the cave forever.",
+      "Choices": [
+        {
+          "Text": "Restart",
+          "Target": "Cave Entrance"
+        }
+      ]
+    },
+
+    "Battle Death": {
+      "Body": "You challenged an enemy without enough equipment and were struck down.",
+      "Choices": [
+        {
+          "Text": "Restart",
+          "Target": "Cave Entrance"
+        }
+      ]
+    },
+
+    "Escape Victory": {
+      "Body": "After defeating the guard, you seize your chance and flee through the escape door in panic. You escape alive, but gain nothing from the cave.",
+      "Choices": [
+        {
+          "Text": "Play again",
+          "Target": "Cave Entrance"
+        }
+      ]
+    },
+
+    "Treasure Victory": {
+      "Body": "With the secret guard defeated and the coin key in hand, you open the hidden door and claim the cave's true reward.",
+      "Choices": [
+        {
+          "Text": "Play again",
+          "Target": "Cave Entrance"
+        }
+      ]
+    }
+  }
+}
